@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: order-service-dashboard
+    orgId: 1
+    folder: DevOps
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/provisioning/dashboards

@@ -1,0 +1,29 @@
+name: CI/CD - Build and Deploy to K8s
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build application image
+        run: docker compose build app
+
+      - name: Export image to tar
+        run: docker save -o /tmp/app.tar devops-observability-stack-app:latest
+
+      - name: Import image into k3s
+        run: sudo k3s ctr -n k8s.io images import /tmp/app.tar
+
+      - name: Rolling restart deployment
+        run: sudo kubectl rollout restart deployment/order-service
+
+      - name: Verify rollout
+        run: sudo kubectl rollout status deployment/order-service

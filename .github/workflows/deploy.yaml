@@ -23,7 +23,7 @@ jobs:
         run: sudo k3s ctr -n k8s.io images import /tmp/app.tar
 
       - name: Rolling restart deployment
-        run: sudo kubectl rollout restart deployment/order-service
+        run: sudo k3s kubectl rollout restart deployment/order-service
 
       - name: Verify rollout
-        run: sudo kubectl rollout status deployment/order-service
+        run: sudo k3s kubectl rollout status deployment/order-service
